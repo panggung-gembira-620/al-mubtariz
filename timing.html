@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,6 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100d19">
 <title>Timing Acara | PG 620</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PG 620">
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
@@ -18,7 +23,6 @@
     --light-gold: #f3dfad;
     --white: #f8f5ef;
     --muted: #b8b1bd;
-    --card: #1b1522;
 }
 
 * {
@@ -27,9 +31,7 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     font-family: 'Montserrat', sans-serif;
@@ -46,110 +48,64 @@ a {
     color: inherit;
 }
 
-/* NAVBAR KOTAK-KOTAK PG 620 */
-.navbar {
-    width: 100%;
-    padding: 22px 7%;
+/* NAVBAR DESKTOP */
+.desktop-nav {
+    position: fixed;
+    top: 15px;
+    left: 5%;
+    width: 90%;
+    padding: 16px 22px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff20;
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 25px;
-    background: rgba(16, 13, 25, 0.96);
-    border-bottom: 1px solid #d7b56d44;
-    position: sticky;
-    top: 0;
     z-index: 100;
-    backdrop-filter: blur(15px);
 }
 
 .logo {
     font-family: 'Cinzel', serif;
-    font-size: 23px;
-    font-weight: 700;
     color: var(--gold);
-    letter-spacing: 2px;
-    white-space: nowrap;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 3px;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 9px;
+    gap: 17px;
 }
 
-.nav-links a {
-    display: inline-block;
-    padding: 11px 14px;
-    border: 1px solid #d7b56d44;
-    border-radius: 4px;
-    background: linear-gradient(135deg, #641d3533, #49312633);
-    color: var(--muted);
+.desktop-nav .nav-links a {
+    color: #ddd;
     font-size: 9px;
-    font-weight: 600;
     letter-spacing: 1px;
-    transition: .3s ease;
+    transition: .3s;
 }
 
-.nav-links a:hover {
+.desktop-nav .nav-links a:hover,
+.desktop-nav .nav-links a.active {
     color: var(--gold);
-    border-color: var(--gold);
-    background: #641d3566;
-    transform: translateY(-2px);
-}
-
-.nav-links a.active {
-    color: var(--navy);
-    background: var(--gold);
-    border-color: var(--gold);
-    font-weight: 700;
 }
 
 .menu-toggle {
     display: none;
-    background: #641d3544;
+    background: none;
+    border: none;
     color: var(--gold);
-    border: 1px solid #d7b56d66;
-    border-radius: 4px;
-    padding: 7px 12px;
-    font-size: 22px;
+    font-size: 25px;
     cursor: pointer;
 }
 
-@media(max-width: 1000px) {
-    .menu-toggle {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        padding: 20px 7%;
-        background: #100d19;
-        border-bottom: 1px solid #d7b56d55;
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .nav-links.open {
-        display: flex;
-    }
-
-    .nav-links a {
-        text-align: center;
-        padding: 13px;
-    }
-}
 /* HERO */
 .hero {
     text-align: center;
-    padding: 90px 20px 65px;
-    background:
-        linear-gradient(135deg, #641d3533, transparent 65%);
+    padding: 120px 20px 65px;
+    background: linear-gradient(135deg, #641d3533, transparent 65%);
 }
 
 .tag {
@@ -166,9 +122,7 @@ a {
     font-weight: 600;
 }
 
-.hero h1 span {
-    color: var(--gold);
-}
+.hero h1 span { color: var(--gold); }
 
 .hero p {
     color: var(--muted);
@@ -184,9 +138,7 @@ a {
     padding: 20px 7% 90px;
 }
 
-.section-heading {
-    margin-bottom: 30px;
-}
+.section-heading { margin-bottom: 30px; }
 
 .section-heading small {
     color: var(--gold);
@@ -262,7 +214,7 @@ a {
     border: 1px solid #d7b56d55;
     color: var(--white);
     padding: 14px 16px;
-    border-radius: 7px;
+    border-radius: 30px;
     outline: none;
     font-family: inherit;
     font-size: 11px;
@@ -273,9 +225,7 @@ a {
     min-width: 200px;
 }
 
-.tools select {
-    min-width: 170px;
-}
+.tools select { min-width: 170px; }
 
 .tools input:focus,
 .tools select:focus {
@@ -395,9 +345,7 @@ a {
     letter-spacing: 1px;
 }
 
-.event.current .status {
-    color: var(--light-gold);
-}
+.event.current .status { color: var(--light-gold); }
 
 .empty {
     display: none;
@@ -424,8 +372,11 @@ a {
     color: var(--muted);
 }
 
-.note strong {
-    color: var(--gold);
+.note strong { color: var(--gold); }
+
+.note a {
+    color: var(--light-gold);
+    font-weight: 600;
 }
 
 /* FOOTER */
@@ -436,17 +387,14 @@ footer {
     color: var(--muted);
     font-size: 9px;
     letter-spacing: 2px;
+    line-height: 2.2;
 }
 
-footer span {
-    color: var(--gold);
-}
+footer span { color: var(--gold); }
 
-/* RESPONSIVE */
-@media(max-width: 1000px) {
-    .menu-toggle {
-        display: block;
-    }
+/* TABLET */
+@media(max-width:1000px) {
+    .menu-toggle { display: block; }
 
     .nav-links {
         display: none;
@@ -462,71 +410,457 @@ footer span {
         border-bottom: 1px solid #d7b56d55;
     }
 
-    .nav-links.open {
-        display: flex;
-    }
-
-    .nav-links a {
-        font-size: 11px;
-    }
+    .nav-links.open { display: flex; }
 }
 
-@media(max-width: 600px) {
-    .hero {
-        padding: 70px 20px 45px;
-    }
+/* MOBILE CONTENT */
+@media(max-width:600px) {
+    .hero { padding: 70px 20px 45px; }
 
-    .hero h1 {
-        letter-spacing: 2px;
-    }
+    .hero h1 { letter-spacing: 2px; }
 
-    .live-panel {
-        grid-template-columns: 1fr;
-    }
+    .live-panel { grid-template-columns: 1fr; }
 
-    .event {
-        padding: 19px;
-    }
+    .event { padding: 19px; }
 
-    .event h3 {
-        font-size: 15px;
-    }
+    .event h3 { font-size: 15px; }
 
-    .time {
-        font-size: 10px;
-    }
+    .time { font-size: 10px; }
 
     .container {
         padding-left: 6%;
         padding-right: 6%;
     }
+
+    .tools input,
+    .tools select {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* LIQUID GLASS NAVIGATION */
+.bottom-nav,
+.menu-popup {
+    display: none;
+}
+
+@media(max-width:720px) {
+    body {
+        padding-bottom: 108px !important;
+    }
+
+    /* Sembunyikan navbar dan hero desktop */
+    .desktop-nav,
+    .hero {
+        display: none !important;
+    }
+
+    .container {
+        padding: 30px 6% 50px;
+    }
+
+    .bottom-nav {
+        display: flex;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        height: 76px;
+        padding: 7px;
+        z-index: 9999;
+        align-items: center;
+        justify-content: space-around;
+        gap: 3px;
+
+        background: linear-gradient(
+            135deg,
+            rgba(255,255,255,.30),
+            rgba(255,255,255,.08) 35%,
+            rgba(100,29,53,.32) 70%,
+            rgba(255,255,255,.16)
+        );
+
+        border: 1px solid rgba(255,255,255,.55);
+        border-top: 1px solid rgba(255,255,255,.85);
+
+        backdrop-filter: blur(35px) saturate(220%);
+        -webkit-backdrop-filter: blur(35px) saturate(220%);
+
+        box-shadow:
+            0 15px 40px rgba(0,0,0,.35),
+            inset 0 2px 3px rgba(255,255,255,.55),
+            inset 0 -2px 8px rgba(255,255,255,.15),
+            0 0 20px rgba(255,255,255,.08);
+
+        overflow: hidden;
+    }
+
+    .bottom-nav::before {
+        content: "";
+        position: absolute;
+        top: 1px;
+        left: 12%;
+        width: 76%;
+        height: 1px;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.95),
+            transparent
+        );
+        pointer-events: none;
+    }
+
+    .bottom-nav a,
+    .bottom-nav button {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        height: 62px;
+        padding: 4px 2px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border: 0;
+        border-radius: 18px;
+        background: transparent;
+        color: #f8f5ef;
+        text-decoration: none;
+        font: 500 9px 'Montserrat', sans-serif;
+        cursor: pointer;
+        z-index: 1;
+    }
+
+    .bottom-nav .nav-icon {
+        font-size: 20px;
+        line-height: 1.2;
+    }
+
+    .bottom-nav a.active,
+    .bottom-nav button.active {
+        color: #f3dfad;
+    }
+
+    .bottom-nav a.active::before,
+    .bottom-nav button.active::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: 18px;
+        border: 1px solid #d7b56d88;
+        background: linear-gradient(
+            145deg,
+            #ffffff35,
+            #d7b56d20,
+            #641d3555
+        );
+        box-shadow:
+            inset 0 1px 8px #ffffff25,
+            0 0 15px #d7b56d22;
+    }
+
+    .bottom-nav a.active::after,
+    .bottom-nav button.active::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        right: 9px;
+        width: 11px;
+        height: 14px;
+        border: 1px solid #fff9;
+        border-radius: 60% 60% 60% 10%;
+        transform: rotate(-38deg);
+        background: radial-gradient(
+            ellipse at 30% 22%,
+            #fff 0 12%,
+            #f3dfad 32%,
+            #d7b56d 65%,
+            #641d35 100%
+        );
+        box-shadow: 0 0 8px #fff9, 0 0 13px #d7b56d99;
+        pointer-events: none;
+    }
+
+    .bottom-nav a.active .nav-icon {
+        transform: translateY(-2px);
+        filter: drop-shadow(0 0 5px #d7b56d);
+    }
+
+/* NAVIGASI MOBILE - SAMA PERSIS SEPERTI GALLERY */
+.bottom-nav,
+.menu-popup {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    body {
+        padding-bottom: 110px !important;
+    }
+
+    .desktop-nav,
+    .hero {
+        display: none !important;
+    }
+
+    .bottom-nav {
+        display: flex;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: calc(100% - 24px);
+        height: 50px;
+        padding: 7px;
+        border-radius: 90px;
+        align-items: center;
+        justify-content: space-around;
+        gap: 3px;
+        z-index: 9999;
+
+        background: linear-gradient(
+            135deg,
+            rgba(255,255,255,.30),
+            rgba(255,255,255,.08) 35%,
+            rgba(100,29,53,.32) 70%,
+            rgba(255,255,255,.16)
+        );
+
+        border: 1px solid rgba(255,255,255,.55);
+        border-top: 1px solid rgba(255,255,255,.85);
+
+        backdrop-filter: blur(35px) saturate(220%);
+        -webkit-backdrop-filter: blur(35px) saturate(220%);
+
+        box-shadow:
+            0 15px 40px rgba(0,0,0,.35),
+            inset 0 2px 3px rgba(255,255,255,.55),
+            inset 0 -2px 8px rgba(255,255,255,.15),
+            0 0 20px rgba(255,255,255,.08);
+
+        overflow: hidden;
+    }
+ .bottom-nav::before {
+        content: "";
+        position: absolute;
+        top: 1px;
+        left: 12%;
+        width: 76%;
+        height: 1px;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.95),
+            transparent
+        );
+        pointer-events: none;
+    }
+
+    .bottom-nav a,
+    .bottom-nav button {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        height: 58px;
+        padding: 4px 2px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border: 0;
+        border-radius: 90px;
+        background: transparent;
+        color: #f8f5ef;
+        text-decoration: none;
+        font: 500 9px 'Montserrat', sans-serif;
+        cursor: pointer;
+        z-index: 1;
+    }
+
+    .bottom-nav .nav-icon {
+        font-size: 15px;
+        line-height: 1.2;
+    }
+
+    .bottom-nav a.active,
+    .bottom-nav button.active {
+        color: #f3dfad;
+    }
+
+    .bottom-nav a.active::before,
+    .bottom-nav button.active::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: 90px;
+        border: 1px solid #d7b56d88;
+        background: linear-gradient(
+            145deg,
+            #ffffff35,
+            #d7b56d20,
+            #641d3555
+        );
+        box-shadow:
+            inset 0 1px 8px #ffffff25,
+            0 0 15px #d7b56d22;
+    }
+
+    .bottom-nav a.active::after,
+    .bottom-nav button.active::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        right: 9px;
+        width: 11px;
+        height: 14px;
+        border: 1px solid #fff9;
+        border-radius: 60% 60% 60% 10%;
+        transform: rotate(-38deg);
+        background: radial-gradient(
+            ellipse at 30% 22%,
+            #fff 0 12%,
+            #f3dfad 32%,
+            #d7b56d 65%,
+            #641d35 100%
+        );
+        box-shadow: 0 0 8px #fff9, 0 0 13px #d7b56d99;
+        pointer-events: none;
+    }
+
+    .bottom-nav a.active .nav-icon {
+        transform: translateY(-2px);
+        filter: drop-shadow(0 0 5px #d7b56d);
+    }
+
+    .menu-popup {
+        display: none;
+        position: fixed;
+        right: 15px;
+        bottom: 103px;
+        z-index: 10000;
+        min-width: 175px;
+        padding: 9px;
+        border: 1px solid rgba(215,181,109,.5);
+        border-radius: 90px;
+        background: rgba(73,49,38,.92);
+
+        backdrop-filter: blur(25px) saturate(180%);
+        -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+        box-shadow: 0 12px 30px rgba(0,0,0,.4);
+    }
+
+    .menu-popup.show {
+        display: block;
+    }
+
+    .menu-popup a {
+        display: block;
+        padding: 12px;
+        border-radius: 10px;
+        color: #f3dfad;
+        text-decoration: none;
+        font-size: 12px;
+    }
+
+    .menu-popup a:hover {
+        background: rgba(255,255,255,.12);
+    }
+}
+
+
+    /* POPUP MENU */
+    .menu-popup {
+        display: none;
+        position: fixed;
+        right: 15px;
+        bottom: 98px;
+        z-index: 10000;
+        min-width: 185px;
+        padding: 9px;
+        border: 1px solid rgba(255,255,255,.55);
+        border-top: 1px solid rgba(255,255,255,.85);
+        border-radius: 17px;
+
+        background: linear-gradient(
+            135deg,
+            rgba(255,255,255,.25),
+            rgba(255,255,255,.08) 35%,
+            rgba(100,29,53,.72) 75%,
+            rgba(73,49,38,.88)
+        );
+
+        backdrop-filter: blur(35px) saturate(220%);
+        -webkit-backdrop-filter: blur(35px) saturate(220%);
+
+        box-shadow:
+            0 15px 40px rgba(0,0,0,.4),
+            inset 0 2px 3px rgba(255,255,255,.35);
+    }
+
+    .menu-popup.show { display: block; }
+
+    .menu-popup a {
+        display: block;
+        padding: 12px;
+        border-radius: 10px;
+        color: #f3dfad;
+        text-decoration: none;
+        font-size: 12px;
+        transition: .25s;
+    }
+
+    .menu-popup a:hover {
+        background: #ffffff20;
+        padding-left: 17px;
+    }
 }
 </style>
 </head>
+<audio id="backsound" src="./onty.mp3.mp3"
+loop preload="auto"></audio>
 
+<script>
+const audio = document.getElementById("backsound");
+
+audio.volume = 0.5;
+
+document.addEventListener("click", function() {
+  audio.play();
+}, { once: true });
+
+document.addEventListener("touchstart", function() {
+  audio.play();
+}, { once: true });
+</script>
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-    <a href="index.html" class="logo">PG 620</a>
+<!-- NAVBAR DESKTOP -->
+<nav class="desktop-nav">
+    <a href="home.html" class="logo">PG 620</a>
 
     <button class="menu-toggle" id="menuToggle"
         aria-label="Buka menu" aria-expanded="false">☰</button>
 
     <div class="nav-links" id="navLinks">
-        <a href="index.html">HOME</a>
-        <a href="about.html">ABOUT</a>
-        <a href="gallery.html">GALLERY</a>
-        <a href="countdown.html">COUNTDOWN</a>
-        <a href="committee.html">COMMITTEE</a>
-        <a href="video.html">VIDEOS</a>
-        <a href="schedule.html">SCHEDULE</a>
-        <a href="timing.html" class="active">TIMING</a>
-        <a href="contact.html">CONTACT</a>
+        <a href="home.html">Home</a>
+        <a href="about.html">Tentang 620</a>
+        <a href="gallery.html">Gallery 620</a>
+        <a href="countdown.html">Countdown</a>
+        <a href="committee.html">Kepanitiaan</a>
+        <a href="video.html">Live Streaming</a>
+        <a href="timing.html" class="active">Timing Acara</a>
+        <a href="contact.html">Contact</a>
     </div>
 </nav>
 
-<!-- HERO -->
+<!-- HERO DESKTOP -->
 <header class="hero">
     <div class="tag">PG 620 • EVENT MANAGEMENT</div>
     <h1>TIMING <span>ACARA</span></h1>
@@ -538,7 +872,7 @@ footer span {
 
 <main class="container">
 
-    <!-- CLOCK -->
+    <!-- JAM DAN ACARA BERIKUTNYA -->
     <section class="live-panel">
         <div class="live-card">
             <small>JAM SEKARANG • WIB</small>
@@ -573,9 +907,9 @@ footer span {
 
             <select id="categoryFilter" aria-label="Filter kategori">
                 <option value="all">Semua Kategori</option>
+                <option value="wisuda">wisuda kelas akhir</option>
                 <option value="Pembukaan">Pembukaan</option>
                 <option value="Penampilan">Penampilan</option>
-                <option value="Hiburan">Hiburan</option>
                 <option value="Penutupan">Penutupan</option>
             </select>
         </div>
@@ -587,15 +921,12 @@ footer span {
                 data-category="Pembukaan"
                 data-start="16:00"
                 data-end="17:00">
-
                 <div class="event-top">
                     <span class="time">16.00 – 17.00 WIB</span>
                     <span class="category">PEMBUKAAN</span>
                 </div>
-
-                <h3>Persiapan & Registrasi Tamu</h3>
+                <h3>Persiapan</h3>
                 <p>Persiapan akhir panitia dan penyambutan para tamu undangan.</p>
-
                 <div class="event-bottom">
                     <span class="duration">DURASI: 60 MENIT</span>
                     <span class="status">MENUNGGU</span>
@@ -607,15 +938,12 @@ footer span {
                 data-category="Pembukaan"
                 data-start="17:00"
                 data-end="17:15">
-
                 <div class="event-top">
                     <span class="time">17.00 – 17.15 WIB</span>
                     <span class="category">PEMBUKAAN</span>
                 </div>
-
                 <h3>Pembukaan Acara</h3>
                 <p>Pembukaan resmi Panggung Gembira 620 oleh pembawa acara.</p>
-
                 <div class="event-bottom">
                     <span class="duration">DURASI: 15 MENIT</span>
                     <span class="status">MENUNGGU</span>
@@ -627,15 +955,12 @@ footer span {
                 data-category="Pembukaan"
                 data-start="17:15"
                 data-end="17:25">
-
                 <div class="event-top">
                     <span class="time">17.15 – 17.25 WIB</span>
                     <span class="category">PEMBUKAAN</span>
                 </div>
-
                 <h3>Pembacaan Ayat Suci Al-Qur'an</h3>
                 <p>Pembacaan ayat suci Al-Qur'an sebagai pembuka kegiatan.</p>
-
                 <div class="event-bottom">
                     <span class="duration">DURASI: 10 MENIT</span>
                     <span class="status">MENUNGGU</span>
@@ -647,15 +972,12 @@ footer span {
                 data-category="Pembukaan"
                 data-start="17:25"
                 data-end="17:45">
-
                 <div class="event-top">
                     <span class="time">17.25 – 17.45 WIB</span>
                     <span class="category">PEMBUKAAN</span>
                 </div>
-
                 <h3>Sambutan Pimpinan</h3>
                 <p>Sambutan dari pimpinan pondok dan pihak terkait.</p>
-
                 <div class="event-bottom">
                     <span class="duration">DURASI: 20 MENIT</span>
                     <span class="status">MENUNGGU</span>
@@ -667,15 +989,12 @@ footer span {
                 data-category="Penampilan"
                 data-start="17:45"
                 data-end="18:15">
-
                 <div class="event-top">
                     <span class="time">17.45 – 18.15 WIB</span>
                     <span class="category">PENAMPILAN</span>
                 </div>
-
                 <h3>Penampilan Pertama</h3>
                 <p>Isi dengan nama penampilan atau kelompok yang bertugas.</p>
-
                 <div class="event-bottom">
                     <span class="duration">DURASI: 30 MENIT</span>
                     <span class="status">MENUNGGU</span>
@@ -687,15 +1006,12 @@ footer span {
                 data-category="Penampilan"
                 data-start="18:15"
                 data-end="18:45">
-
                 <div class="event-top">
                     <span class="time">18.15 – 18.45 WIB</span>
                     <span class="category">PENAMPILAN</span>
                 </div>
-
                 <h3>Penampilan Kedua</h3>
                 <p>Isi dengan nama penampilan atau kelompok yang bertugas.</p>
-
                 <div class="event-bottom">
                     <span class="duration">DURASI: 30 MENIT</span>
                     <span class="status">MENUNGGU</span>
@@ -707,15 +1023,12 @@ footer span {
                 data-category="Hiburan"
                 data-start="18:45"
                 data-end="19:00">
-
                 <div class="event-top">
                     <span class="time">18.45 – 19.00 WIB</span>
                     <span class="category">HIBURAN</span>
                 </div>
-
                 <h3>Hiburan & Interaksi</h3>
                 <p>Sesi hiburan dan interaksi bersama para tamu.</p>
-
                 <div class="event-bottom">
                     <span class="duration">DURASI: 15 MENIT</span>
                     <span class="status">MENUNGGU</span>
@@ -727,15 +1040,12 @@ footer span {
                 data-category="Penampilan"
                 data-start="19:00"
                 data-end="19:30">
-
                 <div class="event-top">
                     <span class="time">19.00 – 19.30 WIB</span>
                     <span class="category">PENAMPILAN</span>
                 </div>
-
                 <h3>Penampilan Ketiga</h3>
                 <p>Isi dengan nama penampilan atau kelompok yang bertugas.</p>
-
                 <div class="event-bottom">
                     <span class="duration">DURASI: 30 MENIT</span>
                     <span class="status">MENUNGGU</span>
@@ -747,15 +1057,12 @@ footer span {
                 data-category="Penutupan"
                 data-start="19:30"
                 data-end="20:00">
-
                 <div class="event-top">
                     <span class="time">19.30 – 20.00 WIB</span>
                     <span class="category">PENUTUPAN</span>
                 </div>
-
                 <h3>Penutupan & Doa</h3>
                 <p>Penutupan rangkaian acara dan doa bersama.</p>
-
                 <div class="event-bottom">
                     <span class="duration">DURASI: 30 MENIT</span>
                     <span class="status">MENUNGGU</span>
@@ -772,20 +1079,67 @@ footer span {
     <div class="note">
         <p>
             <strong>CATATAN:</strong>
-            Jadwal di atas merupakan contoh rundown.
-            Silakan sesuaikan jam, nama penampilan, dan durasi
-            berdasarkan susunan acara resmi PG 620.
+            Jadwal di atas merupakan contoh timing acara.
+            Untuk mengirim susunan acara terbaru, silakan hubungi
+            <a href="https://wa.me/6285718118846" target="_blank" rel="noopener">
+                WhatsApp panitia
+            </a>.
         </p>
     </div>
 
 </main>
 
 <footer>
-    © 2026 <span>PG 620</span> • PANGGUNG GEMBIRA
+    <p>© 2027 <span>PANGGUNG GEMBIRA 620</span></p>
+    <p>PONDOK PESANTREN MODERN MAFAZAH</p>
+    <p>AL-MUBTARIZ GENERATION</p>
 </footer>
 
+<!-- NAVIGASI BAWAH MOBILE -->
+<nav class="bottom-nav" aria-label="Navigasi bawah">
+    <a href="home.html" data-page="home.html">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+    </a>
+
+    <a href="about.html" data-page="about.html">
+        <span class="nav-icon">📖</span>
+        <span>about</span>
+    </a>
+
+    <a href="committee.html" data-page="committee.html">
+        <span class="nav-icon">♧</span>
+        <span>Panitia</span>
+    </a>
+
+    <a href="gallery.html" data-page="gallery.html">
+        <span class="nav-icon">▧</span>
+        <span>Galeri</span>
+    </a>
+
+    <a href="video.html" data-page="video.html">
+        <span class="nav-icon">▷</span>
+        <span>Video</span>
+    </a>
+
+   <a href="countdown.html" data-page="countdown.html">
+        <span class="nav-icon">⏳</span>
+        <span>countdown</span>
+    </a>
+    
+    <a href="timing.html" data-page="timing.html">
+        <span class="nav-icon">📅</span>
+        <span>timing </span>
+    </a>
+
+    <a href="contact.html" data-page="contact.html">
+        <span class="nav-icon">✉</span>
+        <span>contact</span>
+    </a>
+</nav>
+
 <script>
-// NAVBAR MOBILE
+// MENU NAVBAR DESKTOP
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -825,7 +1179,7 @@ function updateClock() {
         });
 }
 
-// STATUS ACARA
+// STATUS DAN ACARA BERIKUTNYA
 function updateEvents() {
     const now = new Date();
 
@@ -840,7 +1194,6 @@ function updateEvents() {
     const currentMinutes = hours * 60 + minutes;
 
     const events = [...document.querySelectorAll(".event")];
-
     let nextEvent = null;
 
     events.forEach(event => {
@@ -884,19 +1237,20 @@ function updateEvents() {
         const h = Math.floor(difference / 60);
         const m = difference % 60;
 
-        let text = "Dimulai dalam ";
+        let countdownText = "Dimulai dalam ";
 
-        if (h > 0) text += h + " jam ";
-        text += m + " menit";
+        if (h > 0) countdownText += h + " jam ";
+        countdownText += m + " menit";
 
-        countdownElement.textContent = text;
+        countdownElement.textContent = countdownText;
     } else {
         nameElement.textContent = "Semua acara selesai";
-        countdownElement.textContent = "Terima kasih telah menyaksikan PG 620.";
+        countdownElement.textContent =
+            "Terima kasih telah menyaksikan PG 620.";
     }
 }
 
-// SEARCH DAN FILTER
+// PENCARIAN DAN FILTER
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
 const emptyMessage = document.getElementById("emptyMessage");
@@ -936,8 +1290,59 @@ function updatePage() {
 
 updatePage();
 setInterval(updatePage, 1000);
+
+// LIQUID GLASS MENU MOBILE
+(() => {
+    const page = location.pathname.split("/").pop() || "home.html";
+
+    const toggle = document.getElementById("bottomMenuToggle");
+    const popup = document.getElementById("bottomMenu");
+
+    document.querySelectorAll(".bottom-nav a[data-page]").forEach(link => {
+        if (link.dataset.page === page) {
+            link.classList.add("active");
+        }
+    });
+
+    const menuPages = [
+        "about.html",
+        "timing.html",
+        "countdown.html",
+        "contact.html",
+        "dashboard.html"
+    ];
+
+    if (menuPages.includes(page)) {
+        toggle.classList.add("active");
+    }
+
+    toggle.addEventListener("click", () => {
+        const opened = popup.classList.toggle("show");
+
+        toggle.classList.toggle(
+            "active",
+            opened || menuPages.includes(page)
+        );
+
+        toggle.setAttribute("aria-expanded", String(opened));
+    });
+
+    document.addEventListener("click", event => {
+        if (
+            !popup.contains(event.target) &&
+            !toggle.contains(event.target)
+        ) {
+            popup.classList.remove("show");
+            toggle.classList.toggle(
+                "active",
+                menuPages.includes(page)
+            );
+            toggle.setAttribute("aria-expanded", "false");
+        }
+    });
+})();
 </script>
 
+<script src="app.js"></script>
 </body>
 </html>
-```

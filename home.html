@@ -1,5 +1,4 @@
 
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,8 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100d19">
 <title>PG 620 | Panggung Gembira</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PG 620">
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
 * {
@@ -41,72 +46,6 @@ body {
         radial-gradient(circle at 15% 15%, #49312666, transparent 40%),
         radial-gradient(circle at 85% 80%, #641d3544, transparent 40%),
         var(--navy);
-}
-
-/* NAVBAR */
-.site-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 15px 5%;
-    z-index: 1000;
-}
-
-.navbar {
-    max-width: 1200px;
-    min-height: 66px;
-    margin: auto;
-    padding: 12px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    border: 1px solid #d7b56d33;
-    border-radius: 14px;
-    background: #100d19ed;
-    backdrop-filter: blur(20px);
-}
-
-.logo {
-    color: var(--gold);
-    font: 700 22px 'Cinzel', serif;
-    letter-spacing: 3px;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.nav-links a {
-    color: #ddd;
-    font-size: 10px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: .3s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: var(--gold);
-}
-
-.menu-toggle {
-    display: none;
-    width: 42px;
-    height: 42px;
-    border: 1px solid var(--gold);
-    border-radius: 9px;
-    color: var(--light);
-    background: transparent;
-    font-size: 23px;
-    cursor: pointer;
 }
 
 /* HERO */
@@ -170,7 +109,16 @@ body {
     letter-spacing: 5px;
     text-shadow: 0 8px 45px #0008;
 }
-
+.hero-logo {
+    display: block;
+    width: min(300px, 75%);
+    height: auto;
+    max-height: 220px;
+    object-fit: contain;
+    margin: 0 auto;
+    filter: drop-shadow(0 8px 25px #0006);
+    animation: appear 1s ease both;
+}
 .hero h2 {
     margin-top: 18px;
     color: var(--white);
@@ -209,7 +157,7 @@ body {
     align-items: center;
     justify-content: center;
     border: 1px solid var(--gold);
-    border-radius: 7px;
+    border-radius: 90px;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.3px;
@@ -267,7 +215,7 @@ body {
     margin: 35px auto 0;
     padding: 35px;
     border: 1px solid #d7b56d44;
-    border-radius: 15px;
+    border-radius: 90px;
     color: #c4bdc8;
     background: linear-gradient(
         145deg,
@@ -299,7 +247,7 @@ body {
     padding: 28px 25px;
     display: block;
     border: 1px solid #d7b56d33;
-    border-radius: 13px;
+    border-radius: 70px;
     color: inherit;
     background: linear-gradient(
         145deg,
@@ -361,73 +309,8 @@ footer span {
     }
 }
 
-/* TABLET */
-@media (max-width: 900px) {
-    .site-header {
-        padding: 12px 3%;
-    }
-
-    .navbar {
-        padding: 12px 15px;
-    }
-
-    .nav-links {
-        gap: 9px;
-    }
-
-    .nav-links a {
-        font-size: 9px;
-    }
-
-    .logo {
-        font-size: 18px;
-    }
-}
-
-/* MOBILE */
+/* MOBILE CONTENT */
 @media (max-width: 720px) {
-    .site-header {
-        padding: 10px 14px;
-    }
-
-    .navbar {
-        min-height: 58px;
-        flex-wrap: wrap;
-    }
-
-    .logo {
-        font-size: 19px;
-    }
-
-    .menu-toggle {
-        display: grid;
-        place-items: center;
-    }
-
-    .nav-links {
-        display: none;
-        width: 100%;
-        padding: 10px 0 5px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 3px;
-    }
-
-    .nav-links.open {
-        display: flex;
-    }
-
-    .nav-links a {
-        padding: 12px 10px;
-        font-size: 12px;
-        border-radius: 7px;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-        background: #641d3540;
-    }
-
     .hero {
         min-height: 95vh;
         padding: 130px 20px 70px;
@@ -496,52 +379,192 @@ footer span {
         transition-duration: .01ms !important;
     }
 }
+
+/* MOBILE LIQUID GLASS NAVIGATION */
+/* Desktop tidak menampilkan navigasi bawah */
+.bottom-nav,
+.menu-popup {
+    display: none;
+}
+
+/* HP: Liquid Glass sama seperti Gallery */
+@media (max-width: 720px) {
+    body {
+        padding-bottom: 110px !important;
+    }
+
+    .bottom-nav {
+        position: fixed;
+        top: auto;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 3px;
+        width: auto;
+        height: 50px;
+        padding: 5px;
+        border: 1px solid rgba(255,255,255,.55);
+        border-top: 1px solid rgba(255,255,255,.85);
+        border-radius: 25px;
+        background: linear-gradient(
+            135deg,
+            rgba(255,255,255,.30),
+            rgba(255,255,255,.08) 35%,
+            rgba(100,29,53,.32) 70%,
+            rgba(255,255,255,.16)
+        );
+        backdrop-filter: blur(35px) saturate(220%);
+        -webkit-backdrop-filter: blur(35px) saturate(220%);
+        box-shadow:
+            0 15px 40px rgba(0,0,0,.35),
+            inset 0 2px 3px rgba(255,255,255,.55),
+            inset 0 -2px 8px rgba(255,255,255,.15),
+            0 0 20px rgba(255,255,255,.08);
+        isolation: isolate;
+    }
+
+    .bottom-nav::before {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 12%;
+        width: 76%;
+        height: 1px;
+        border-radius: 50%;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.95),
+            transparent
+        );
+        pointer-events: none;
+    }
+
+    .bottom-nav a,
+    .bottom-nav button {
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        min-width: 0;
+        height: 58px;
+        padding: 4px 2px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border: 0;
+        border-radius: 90px;
+        color: #f8f5ef;
+        background: transparent;
+        text-decoration: none;
+        font: 500 9px 'Montserrat', sans-serif;
+        cursor: pointer;
+    }
+
+    .bottom-nav .nav-icon {
+        font-size: 15px;
+        line-height: 1.2;
+    }
+
+    .bottom-nav a.active,
+    .bottom-nav button.active {
+        color: #f3dfad;
+        background: linear-gradient(
+            145deg,
+            rgba(255,255,255,.22),
+            rgba(215,181,109,.16),
+            rgba(100,29,53,.25)
+        );
+        border: 1px solid rgba(255,255,255,.32);
+        box-shadow:
+            inset 0 1px 7px rgba(255,255,255,.25),
+            0 0 14px rgba(215,181,109,.15);
+    }
+
+    .bottom-nav a.active .nav-icon,
+    .bottom-nav button.active .nav-icon {
+        transform: translateY(-1px);
+        filter: drop-shadow(0 0 5px rgba(243,223,173,.75));
+    }
+
+    .menu-popup {
+        display: none;
+        position: fixed;
+        right: 15px;
+        bottom: 98px;
+        z-index: 10000;
+        min-width: 175px;
+        padding: 9px;
+        border: 1px solid rgba(255,255,255,.45);
+        border-radius: 17px;
+        color: var(--light);
+        background: linear-gradient(
+            135deg,
+            rgba(255,255,255,.20),
+            rgba(55,35,34,.88)
+        );
+        backdrop-filter: blur(25px) saturate(180%);
+        -webkit-backdrop-filter: blur(25px) saturate(180%);
+        box-shadow:
+            0 12px 30px #0008,
+            inset 0 1px 2px #ffffff45;
+    }
+
+    .menu-popup.show {
+        display: block;
+    }
+
+    .menu-popup a {
+        display: block;
+        padding: 12px;
+        border-radius: 10px;
+        color: #f3dfad;
+        text-decoration: none;
+        font-size: 12px;
+    }
+
+    .menu-popup a:hover {
+        background: #ffffff18;
+    }
+}
 </style>
 </head>
+<audio id="backsound" src="./onty.mp3.mp3"
+loop preload="auto"></audio>
 
+<script>
+const audio = document.getElementById("backsound");
+
+audio.volume = 0.5;
+
+document.addEventListener("click", function() {
+  audio.play();
+}, { once: true });
+
+document.addEventListener("touchstart", function() {
+  audio.play();
+}, { once: true });
+</script>
 <body>
-
-<header class="site-header">
-    <nav class="navbar" aria-label="Navigasi utama">
-
-        <a href="index.html" class="logo">PG 620</a>
-
-        <button
-            class="menu-toggle"
-            id="menuToggle"
-            aria-label="Buka menu"
-            aria-expanded="false"
-            aria-controls="navLinks"
-            type="button"
-        >☰</button>
-
-        <div class="nav-links" id="navLinks">
-            <a href="index.html" class="active">HOME</a>
-            <a href="about.html">ABOUT</a>
-            <a href="gallery.html">GALLERY</a>
-            <a href="countdown.html">COUNTDOWN</a>
-            <a href="committee.html">COMMITTEE</a>
-            <a href="video.html">VIDEOS</a>
-            <a href="schedule.html">SCHEDULE</a>
-            <a href="contact.html">CONTACT</a>
-        </div>
-
-    </nav>
-</header>
 
 <main>
 
 <section class="hero">
     <div class="hero-content">
-
         <p class="eyebrow">
             PONDOK PESANTREN MODERN MAFAZAH
         </p>
 
-        <h1>620</h1>
+        <img src="">
+        <h1>coming soon</h1>
+     
 
         <h2>PANGGUNG GEMBIRA</h2>
-
         <h2>AL-MUBTARIZ GENERATION</h2>
 
         <div class="gold-line"></div>
@@ -554,22 +577,35 @@ footer span {
 
         <div class="hero-actions">
             <a href="about.html" class="btn btn-primary">
-                EXPLORE EVENT
+                ABOUT AL-MUBTARIZ
             </a>
 
             <a href="gallery.html" class="btn btn-secondary">
-                VIEW GALLERY
+                OUR MEMORIES
+            </a>
+
+            <a href="video.html" class="btn btn-primary">
+                LIVE STREAMING
+            </a>
+
+            <a href="committee.html" class="btn btn-secondary">
+                COMMITTEE 620
+            </a>
+
+            <a href="timing.html" class="btn btn-primary">
+                TIMING ACARA
+            </a>
+
+            <a href="contact.html" class="btn btn-secondary">
+                SOSIAL MEDIA 620
             </a>
         </div>
-
     </div>
 </section>
 
 <section class="section">
     <div class="section-inner">
-
         <p class="section-label">WELCOME TO OUR EVENT</p>
-
         <h2>Beyond The Stage</h2>
 
         <div class="intro-card">
@@ -578,19 +614,15 @@ footer span {
             perjuangan, dan karya santri yang menghadirkan
             pertunjukan serta sebuah pengalaman yang luar biasa.
         </div>
-
     </div>
 </section>
 
 <section class="section">
     <div class="section-inner">
-
         <p class="section-label">DISCOVER MORE</p>
-
         <h2>Explore PG 620</h2>
 
         <div class="features">
-
             <a href="about.html" class="feature">
                 <div class="feature-symbol">✦</div>
                 <h3>Story</h3>
@@ -609,7 +641,7 @@ footer span {
                 </p>
             </a>
 
-            <a href="schedule.html" class="feature">
+            <a href="timing.html" class="feature">
                 <div class="feature-symbol">✧</div>
                 <h3>Events</h3>
                 <p>
@@ -617,9 +649,7 @@ footer span {
                     kegiatan acara.
                 </p>
             </a>
-
         </div>
-
     </div>
 </section>
 
@@ -631,32 +661,83 @@ footer span {
     <p>AL-MUBTARIZ GENERATION</p>
 </footer>
 
+<!-- NAVIGASI BAWAH MOBILE -->
+<nav class="bottom-nav" aria-label="Navigasi bawah">
+    <a href="home.html" data-page="home.html">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+    </a>
+
+    <a href="about.html" data-page="about.html">
+        <span class="nav-icon">📖</span>
+        <span>about</span>
+    </a>
+
+    <a href="committee.html" data-page="committee.html">
+        <span class="nav-icon">♧</span>
+        <span>Panitia</span>
+    </a>
+
+    <a href="gallery.html" data-page="gallery.html">
+        <span class="nav-icon">▧</span>
+        <span>Galeri</span>
+    </a>
+
+    <a href="video.html" data-page="video.html">
+        <span class="nav-icon">▷</span>
+        <span>Video</span>
+    </a>
+
+   <a href="countdown.html" data-page="countdown.html">
+        <span class="nav-icon">⏳</span>
+        <span>countdown</span>
+    </a>
+    
+    <a href="timing.html" data-page="timing.html">
+        <span class="nav-icon">📅</span>
+        <span>timing </span>
+    </a>
+
+    <a href="contact.html" data-page="contact.html">
+        <span class="nav-icon">✉</span>
+        <span>contact</span>
+    </a>
+</nav>
+
 <script>
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+(() => {
+    const page = location.pathname.split("/").pop() || "home.html";
 
-menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Tutup menu" : "Buka menu"
-    );
-
-    menuToggle.textContent = isOpen ? "×" : "☰";
-});
-
-navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Buka menu");
-        menuToggle.textContent = "☰";
+    document.querySelectorAll(".bottom-nav a[data-page]").forEach(link => {
+        if (link.dataset.page === page) {
+            link.classList.add("active");
+        }
     });
-});
+
+    const toggle = document.getElementById("bottomMenuToggle");
+    const popup = document.getElementById("bottomMenu");
+
+    if (!toggle || !popup) return;
+
+    toggle.addEventListener("click", () => {
+        const opened = popup.classList.toggle("show");
+
+        toggle.classList.toggle("active", opened);
+        toggle.setAttribute("aria-expanded", String(opened));
+    });
+
+    document.addEventListener("click", event => {
+        if (!popup.contains(event.target) && !toggle.contains(event.target)) {
+            popup.classList.remove("show");
+            toggle.classList.remove("active");
+            toggle.setAttribute("aria-expanded", "false");
+        }
+    });
+})();
 </script>
 
+<script src="app.js"></script>
 </body>
-</html>
-```
+
+alt="Logo Panggung Gembira 620"
+     class="hero-logo">
